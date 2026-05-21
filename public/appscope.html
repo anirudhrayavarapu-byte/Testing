@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppScope — Application Sizing Tool | Tech Mahindra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root, [data-theme="light"] {
+      --color-bg:               #F4F7FA;
+      --color-surface:          #FFFFFF;
+      --color-surface-2:        #EBF3FA;
+      --color-surface-offset:   #D6E8F5;
+      --color-divider:          #C5D9E8;
+      --color-border:           rgba(0, 125, 186, 0.18);
+      --color-text:             #002B5C;
+      --color-text-muted:       #4A6A8A;
+      --color-text-faint:       #8AABCA;
+      --color-text-inverse:     #FFFFFF;
+      --color-primary:          #007DBA;
+      --color-primary-hover:    #005F8E;
+      --color-primary-active:   #003F60;
+      --color-primary-highlight:#D6E8F5;
+      --color-accent-light:     #009FE1;
+      --color-accent-hover:     #007DBA;
+      --color-small:            #2E7D32;
+      --color-small-bg:         #E8F5E9;
+      --color-medium:           #F57C00;
+      --color-medium-bg:        #FFF3E0;
+      --color-large:            #C62828;
+      --color-large-bg:         #FFEBEE;
+      --color-outlier:          #6A1B9A;
+      --color-outlier-bg:       #F3E5F5;
+      --shadow-sm: 0 1px 3px rgba(0,43,92,0.08);
+      --shadow-md: 0 4px 16px rgba(0,43,92,0.10);
+      --shadow-lg: 0 8px 32px rgba(0,43,92,0.12);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --color-bg:               #001A2E;
+      --color-surface:          #002440;
+      --color-surface-2:        #003055;
+      --color-surface-offset:   #003D6B;
+      --color-divider:          #005080;
+      --color-border:           rgba(0, 159, 225, 0.25);
+      --color-text:             #D6E8F5;
+      --color-text-muted:       #7BADD0;
+      --color-text-faint:       #3D6E8F;
+      --color-text-inverse:     #002B5C;
+      --color-primary:          #009FE1;
+      --color-primary-hover:    #33B3E8;
+      --color-primary-active:   #66C7EF;
+      --color-primary-highlight:#003D6B;
+      --color-accent-light:     #009FE1;
+      --color-accent-hover:     #007DBA;
+      --color-small:            #66BB6A;
+      --color-small-bg:         rgba(46,125,50,0.2);
+      --color-medium:           #FFA726;
+      --color-medium-bg:        rgba(245,124,0,0.2);
+      --color-large:            #EF5350;
+      --color-large-bg:         rgba(198,40,40,0.2);
+      --color-outlier:          #AB47BC;
+      --color-outlier-bg:       rgba(106,27,154,0.2);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.35);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    html { font-size: 16px; height: 100%; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* ── Header ── */
+    .app-header {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-divider);
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--color-divider);
+    }
+    .header-title {
+      font-family: 'Figtree', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.01em;
+    }
+    .header-subtitle {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      letter-spacing: 0.02em;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-2);
+      color: var(--color-text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .theme-toggle:hover {
+      background: var(--color-primary-highlight);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    /* ── Main layout ── */
+    .app-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 45% 55%;
+      min-height: 0;
+    }
+
+    .input-panel {
+      background: var(--color-surface);
+      border-right: 1px solid var(--color-divider);
+      overflow-y: auto;
+      padding: 28px 28px 40px;
+    }
+    .result-panel {
+      background: var(--color-bg);
+      overflow-y: auto;
+      padding: 28px 28px 40px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .app-main {
+        grid-template-columns: 1fr;
+      }
+      .input-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--color-divider);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="header-logo">
+        <svg width="48" height="32" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ANZ Bank">
+          <rect width="96" height="64" rx="5" fill="#007DBA"/>
+          <text x="8" y="44" font-family="Arial Black, sans-serif" font-size="30" font-weight="900" fill="white" letter-spacing="-1">ANZ</text>
+          <circle cx="82" cy="16" r="10" fill="#009FE1"/>
+          <circle cx="82" cy="13" r="6" fill="white" opacity="0.92"/>
+        </svg>
+      </div>
+      <div class="header-divider"></div>
+      <div>
+        <div class="header-title">AppScope</div>
+        <div class="header-subtitle">Application Sizing Tool — Tech Mahindra</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="input-panel" id="inputPanel">
+      <p style="color:var(--color-text-muted);font-size:13px;">Input panel — Task 3 &amp; 4</p>
+    </section>
+    <section class="result-panel" id="resultPanel">
+      <p style="color:var(--color-text-muted);font-size:13px;">Result panel — Task 6</p>
+    </section>
+  </main>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      toggle.textContent = isDark ? '🌙' : '☀️';
+    });
+  </script>
+</body>
+</html>
