@@ -161,24 +161,515 @@
       background: var(--color-surface);
       border-right: 1px solid var(--color-divider);
       overflow-y: auto;
-      padding: 28px 28px 40px;
+      padding: 24px 24px 40px;
     }
     .result-panel {
       background: var(--color-bg);
       overflow-y: auto;
-      padding: 28px 28px 40px;
+      padding: 24px 24px 40px;
+    }
+
+    /* ── Footer ── */
+    .app-footer {
+      flex-shrink: 0;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-divider);
+      padding: 8px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+    .reset-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--color-text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .reset-btn:hover {
+      background: var(--color-surface-offset);
+      color: var(--color-text);
+      border-color: var(--color-primary);
     }
 
     /* ── Responsive ── */
     @media (max-width: 768px) {
       .app-main {
         grid-template-columns: 1fr;
+        height: auto;
       }
       .input-panel {
         border-right: none;
         border-bottom: 1px solid var(--color-divider);
       }
     }
+
+    /* ── Step sections ── */
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+    .step-desc {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      margin-top: 1px;
+    }
+    .step-section {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    [data-theme="dark"] .step-section {
+      background: var(--color-surface-2);
+    }
+
+    /* ── Form fields ── */
+    .field-group {
+      margin-bottom: 14px;
+    }
+    .field-group:last-child { margin-bottom: 0; }
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .field-required {
+      color: var(--color-large);
+      font-size: 11px;
+    }
+    .field-input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+    .field-input:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-highlight);
+    }
+    .field-input::placeholder { color: var(--color-text-faint); }
+    .field-select {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A6A8A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      padding-right: 30px;
+    }
+    .field-select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-highlight);
+    }
+
+    /* C1/C2 info banner */
+    .info-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--color-primary-highlight);
+      border: 1px solid rgba(0,125,186,0.35);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      margin-top: 7px;
+      font-size: 11px;
+      color: var(--color-primary-active);
+      line-height: 1.5;
+    }
+    [data-theme="dark"] .info-banner {
+      background: var(--color-primary-highlight);
+      color: var(--color-primary-active);
+    }
+    .info-banner.visible { display: flex; }
+    .info-banner-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+    /* Toggle switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toggle-label-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text);
+    }
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--color-divider);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: white;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .toggle-switch input:checked + .toggle-track {
+      background: var(--color-primary);
+    }
+    .toggle-switch input:checked + .toggle-track::after {
+      transform: translateX(20px);
+    }
+
+    /* ── Signal selects (Step 2) ── */
+    .signal-select {
+      width: 100%;
+      padding: 7px 28px 7px 10px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A6A8A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+    }
+    .signal-select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-highlight);
+    }
+    .signal-select[data-score="1"] {
+      border-color: var(--color-small);
+      background-color: var(--color-small-bg);
+    }
+    .signal-select[data-score="2"] {
+      border-color: var(--color-medium);
+      background-color: var(--color-medium-bg);
+    }
+    .signal-select[data-score="3"] {
+      border-color: var(--color-large);
+      background-color: var(--color-large-bg);
+    }
+
+    /* Tooltip */
+    .tooltip-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .tooltip-btn {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-2);
+      color: var(--color-text-muted);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: default;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .tooltip-content {
+      display: none;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--color-text);
+      color: var(--color-text-inverse);
+      font-size: 11px;
+      font-weight: 400;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      z-index: 200;
+      box-shadow: var(--shadow-md);
+      width: 210px;
+      line-height: 1.5;
+      pointer-events: none;
+    }
+    .tooltip-wrap:hover .tooltip-content,
+    .tooltip-wrap:focus-within .tooltip-content {
+      display: block;
+    }
+
+    /* ── Result Panel ── */
+    .result-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 10px;
+      text-align: center;
+      padding: 40px;
+    }
+    .result-empty-icon {
+      font-size: 36px;
+      opacity: 0.35;
+    }
+    .result-empty-text {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      max-width: 220px;
+      line-height: 1.6;
+    }
+
+    .result-content {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Badge */
+    .result-badge-wrap {
+      text-align: center;
+      padding: 20px 16px 16px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    [data-theme="dark"] .result-badge-wrap {
+      background: var(--color-surface-2);
+    }
+    .result-app-name {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 28px;
+      border-radius: var(--radius-pill);
+      font-family: 'Figtree', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .result-badge.small  { background: var(--color-small-bg);   color: var(--color-small); }
+    .result-badge.medium { background: var(--color-medium-bg);  color: var(--color-medium); }
+    .result-badge.large  { background: var(--color-large-bg);   color: var(--color-large); }
+    .badge-descriptor {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin-top: 8px;
+    }
+    .outlier-tag {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      margin: 10px auto 0;
+      padding: 4px 12px;
+      background: var(--color-outlier-bg);
+      color: var(--color-outlier);
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      width: fit-content;
+    }
+    .outlier-tag.visible { display: flex; }
+
+    /* Score progress bar */
+    .score-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .score-bar-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-width: 46px;
+    }
+    .score-bar-label.small  { color: var(--color-small); }
+    .score-bar-label.medium { color: var(--color-medium); }
+    .score-bar-label.large  { color: var(--color-large); }
+    .score-bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--color-divider);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.4s ease;
+    }
+    .score-bar-fill.small  { background: var(--color-small); }
+    .score-bar-fill.medium { background: var(--color-medium); }
+    .score-bar-fill.large  { background: var(--color-large); }
+    .score-bar-count {
+      font-size: 11px;
+      font-weight: 600;
+      min-width: 16px;
+      text-align: right;
+      color: var(--color-text-muted);
+    }
+
+    /* Scorecard */
+    .panel-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    [data-theme="dark"] .panel-card {
+      background: var(--color-surface-2);
+    }
+    .panel-card-title {
+      font-family: 'Figtree', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 12px;
+    }
+    .scorecard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .scorecard-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .score-dot.s1 { background: var(--color-small); }
+    .score-dot.s2 { background: var(--color-medium); }
+    .score-dot.s3 { background: var(--color-large); }
+    .score-dot.s0 { background: var(--color-divider); }
+    .scorecard-name {
+      flex: 1;
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+    .scorecard-level {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-text);
+      text-align: right;
+    }
+
+    /* Reasoning */
+    .reasoning-text {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--color-text);
+    }
+    .tiebreaker-note {
+      font-size: 12px;
+      color: var(--color-medium);
+      margin-top: 8px;
+      font-style: italic;
+      display: none;
+    }
+    .outlier-note {
+      font-size: 12px;
+      color: var(--color-outlier);
+      margin-top: 6px;
+      font-style: italic;
+      display: none;
+    }
+
+    /* Entry animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .result-content > * {
+      animation: fadeUp 0.22s ease forwards;
+    }
+    .result-content > *:nth-child(2) { animation-delay: 0.04s; }
+    .result-content > *:nth-child(3) { animation-delay: 0.08s; }
+    .result-content > *:nth-child(4) { animation-delay: 0.12s; }
   </style>
 </head>
 <body>
@@ -204,23 +695,548 @@
   </header>
 
   <main class="app-main">
+    <!-- ── INPUT PANEL ── -->
     <section class="input-panel" id="inputPanel">
-      <p style="color:var(--color-text-muted);font-size:13px;">Input panel — Task 3 &amp; 4</p>
+
+      <!-- Step 1: Business Criticality -->
+      <div class="step-section">
+        <div class="step-header">
+          <div class="step-badge">1</div>
+          <div>
+            <div class="step-title">Business Criticality</div>
+            <div class="step-desc">Application identity and risk profile</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="appName">
+            Application Name <span class="field-required">*</span>
+          </label>
+          <input type="text" id="appName" class="field-input" placeholder="e.g. ANZ GoMoney, Core Banking Ledger" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="criticality">Criticality Level</label>
+          <select id="criticality" class="field-select">
+            <option value="">Select criticality…</option>
+            <option value="C1">C1 — Mission Critical</option>
+            <option value="C2">C2 — Business Critical</option>
+            <option value="C3">C3 — Important</option>
+            <option value="C4">C4 — Standard</option>
+            <option value="C5">C5 — Low Impact</option>
+            <option value="NP">Not Provided</option>
+          </select>
+          <div class="info-banner" id="criticalityBanner">
+            <span class="info-banner-icon">ℹ️</span>
+            <span>Criticality taken directly from customer data — no inference applied.</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="toggle-row">
+            <span class="toggle-label-text">Customer Facing</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="customerFacing">
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="toggle-row">
+            <span class="toggle-label-text">Regulatory Sensitivity</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="regulatorySensitivity">
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Size Signals -->
+      <div class="step-section">
+        <div class="step-header">
+          <div class="step-badge">2</div>
+          <div>
+            <div class="step-title">Size Signals</div>
+            <div class="step-desc">Score all 10 dimensions — majority determines classification</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Regression Suite Size
+            <span class="tooltip-wrap">
+              <span class="tooltip-btn" tabindex="0">?</span>
+              <span class="tooltip-content">Total number of regression test cases or presence of multiple test suites across releases.</span>
+            </span>
+          </label>
+          <select class="signal-select" id="sig_regression">
+            <option value="0">Select…</option>
+            <option value="1">Small — fewer than 50 cases</option>
+            <option value="2">Medium — 51 to 300 cases</option>
+            <option value="3">Large — more than 300 cases or multiple suites</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Types of Testing
+            <span class="tooltip-wrap">
+              <span class="tooltip-btn" tabindex="0">?</span>
+              <span class="tooltip-content">Range of test disciplines required — from basic functional validation through to performance, security and accessibility testing.</span>
+            </span>
+          </label>
+          <select class="signal-select" id="sig_testTypes">
+            <option value="0">Select…</option>
+            <option value="1">Functional only</option>
+            <option value="2">Functional + Regression / SIT / UAT</option>
+            <option value="3">Performance / Security / Accessibility / E2E</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Release Cadence
+            <span class="tooltip-wrap">
+              <span class="tooltip-btn" tabindex="0">?</span>
+              <span class="tooltip-content">How frequently and predictably the application is released. High-frequency or irregular cadences increase regression burden.</span>
+            </span>
+          </label>
+          <select class="signal-select" id="sig_cadence">
+            <option value="0">Select…</option>
+            <option value="1">Stable — infrequent, predictable releases</option>
+            <option value="2">Monthly or bi-monthly</option>
+            <option value="3">Demanding or complex release cycles</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Automation Level
+            <span class="tooltip-wrap">
+              <span class="tooltip-btn" tabindex="0">?</span>
+              <span class="tooltip-content">Proportion of test coverage currently automated. Low automation increases manual effort, time and risk exposure.</span>
+            </span>
+          </label>
+          <select class="signal-select" id="sig_automation">
+            <option value="0">Select…</option>
+            <option value="1">High — greater than 70% automated</option>
+            <option value="2">Partial — 30 to 70% automated</option>
+            <option value="3">Low — under 30% or heavily constrained</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Critical Incidents
+            <span class="tooltip-wrap">
+              <span class="tooltip-btn" tabindex="0">?</span>
+              <span class="tooltip-content">Historical frequency and severity of production incidents. High incident rates signal systemic fragility requiring deeper test coverage.</span>
+            </span>
+          </label>
+          <select class="signal-select" id="sig_incidents">
+            <option value="0">Select…</option>
+            <option value="1">Low — few or no P1/P2 incidents</option>
+            <option value="2">Moderate — occasional incidents</option>
+            <option value="3">High or elevated incident history</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Unique / Specialist Skills
+            <span class="tooltip-wrap">
+              <span class="tooltip-btn" tabindex="0">?</span>
+              <span class="tooltip-content">Whether testing requires niche domain expertise, rare tooling certifications or mandatory subject-matter knowledge.</span>
+            </span>
+          </label>
+          <select class="signal-select" id="sig_skills">
+            <option value="0">Select…</option>
+            <option value="1">None — standard skills sufficient</option>
+            <option value="2">Some specialist knowledge required</option>
+            <option value="3">Niche or mandatory specialist skills</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Location / Environment
+            <span class="tooltip-wrap">
+              <span class="tooltip-btn" tabindex="0">?</span>
+              <span class="tooltip-content">Whether testing requires physical lab access, specific hardware devices or mandatory colocation with client teams.</span>
+            </span>
+          </label>
+          <select class="signal-select" id="sig_location">
+            <option value="0">Select…</option>
+            <option value="1">None — fully remote capable</option>
+            <option value="2">Some environment dependency</option>
+            <option value="3">Mandatory lab, device or colocation requirement</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Dev Context
+            <span class="tooltip-wrap">
+              <span class="tooltip-btn" tabindex="0">?</span>
+              <span class="tooltip-content">Nature of the application codebase — from off-the-shelf packages to custom in-house builds. Bespoke code demands deeper test strategy.</span>
+            </span>
+          </label>
+          <select class="signal-select" id="sig_devContext">
+            <option value="0">Select…</option>
+            <option value="1">COTS — commercial off-the-shelf</option>
+            <option value="2">Standard platform or custom vendor solution</option>
+            <option value="3">In-house bespoke development</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Hosting
+            <span class="tooltip-wrap">
+              <span class="tooltip-btn" tabindex="0">?</span>
+              <span class="tooltip-content">Infrastructure complexity — from a single SaaS environment to multi-cloud, hybrid or distributed deployment models.</span>
+            </span>
+          </label>
+          <select class="signal-select" id="sig_hosting">
+            <option value="0">Select…</option>
+            <option value="1">Single internal or SaaS environment</option>
+            <option value="2">Private or trusted cloud</option>
+            <option value="3">Multi-environment or distributed</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Operational Complexity
+            <span class="tooltip-wrap">
+              <span class="tooltip-btn" tabindex="0">?</span>
+              <span class="tooltip-content">Overall coordination burden: number of integrations, stakeholder touchpoints, dependency chains and delivery risk factors.</span>
+            </span>
+          </label>
+          <select class="signal-select" id="sig_opComplexity">
+            <option value="0">Select…</option>
+            <option value="1">Low — straightforward, few dependencies</option>
+            <option value="2">Moderate — some coordination required</option>
+            <option value="3">High — complex, many dependencies</option>
+          </select>
+        </div>
+      </div>
+
     </section>
+
+    <!-- ── RESULT PANEL ── -->
     <section class="result-panel" id="resultPanel">
-      <p style="color:var(--color-text-muted);font-size:13px;">Result panel — Task 6</p>
+
+      <div id="resultEmpty" class="result-empty">
+        <div class="result-empty-icon">📊</div>
+        <div class="result-empty-text">Fill in at least 3 signals on the left to see the live classification.</div>
+      </div>
+
+      <div id="resultContent" class="result-content" style="display:none;">
+
+        <!-- Classification badge -->
+        <div class="result-badge-wrap">
+          <div id="resultAppName" class="result-app-name"></div>
+          <div id="classificationBadge" class="result-badge small">
+            <span id="badgeTierName">Small</span>
+          </div>
+          <div id="badgeDescriptor" class="badge-descriptor"></div>
+          <div id="outlierTag" class="outlier-tag">
+            ⚠ OUTLIER
+          </div>
+          <!-- Score distribution bars -->
+          <div class="score-bar-wrap">
+            <span class="score-bar-label small">Low</span>
+            <div class="score-bar-track"><div id="barSmall" class="score-bar-fill small" style="width:0%"></div></div>
+            <span class="score-bar-count" id="countSmall">0</span>
+          </div>
+          <div class="score-bar-wrap">
+            <span class="score-bar-label medium">Medium</span>
+            <div class="score-bar-track"><div id="barMedium" class="score-bar-fill medium" style="width:0%"></div></div>
+            <span class="score-bar-count" id="countMedium">0</span>
+          </div>
+          <div class="score-bar-wrap">
+            <span class="score-bar-label large">High</span>
+            <div class="score-bar-track"><div id="barLarge" class="score-bar-fill large" style="width:0%"></div></div>
+            <span class="score-bar-count" id="countLarge">0</span>
+          </div>
+        </div>
+
+        <!-- Signal scorecard -->
+        <div class="panel-card">
+          <div class="panel-card-title">Signal Scorecard</div>
+          <div class="scorecard-list" id="scorecardList"></div>
+        </div>
+
+        <!-- Reasoning -->
+        <div class="panel-card">
+          <div class="panel-card-title">Reasoning</div>
+          <div id="reasoningText" class="reasoning-text"></div>
+          <div id="tiebreakerNote" class="tiebreaker-note"></div>
+          <div id="outlierNote" class="outlier-note"></div>
+        </div>
+
+      </div>
     </section>
   </main>
 
+  <footer class="app-footer">
+    <span>AppScope — Application Sizing Tool &nbsp;|&nbsp; Tech Mahindra × ANZ Bank</span>
+    <button class="reset-btn" id="resetBtn">↺ Reset</button>
+  </footer>
+
   <script>
-    const toggle = document.getElementById('themeToggle');
-    toggle.addEventListener('click', () => {
+    /* ── Theme toggle ── */
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
       const html = document.documentElement;
       const isDark = html.getAttribute('data-theme') === 'dark';
       html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      toggle.setAttribute('aria-pressed', String(!isDark));
-      toggle.textContent = isDark ? '🌙' : '☀️';
+      themeToggle.setAttribute('aria-pressed', String(!isDark));
+      themeToggle.textContent = isDark ? '🌙' : '☀️';
     });
+
+    /* ── Signal definitions ── */
+    const SIGNALS = [
+      {
+        id: 'sig_regression',
+        label: 'Regression Suite Size',
+        levels: ['<50 cases', '51–300 cases', '>300 cases / multiple suites']
+      },
+      {
+        id: 'sig_testTypes',
+        label: 'Types of Testing',
+        levels: ['Functional only', 'Functional + SIT/UAT', 'Perf / Security / E2E']
+      },
+      {
+        id: 'sig_cadence',
+        label: 'Release Cadence',
+        levels: ['Stable', 'Monthly or bi-monthly', 'Demanding or complex']
+      },
+      {
+        id: 'sig_automation',
+        label: 'Automation Level',
+        levels: ['>70% automated', '30–70% automated', '<30% or constrained']
+      },
+      {
+        id: 'sig_incidents',
+        label: 'Critical Incidents',
+        levels: ['Low', 'Moderate', 'High or elevated']
+      },
+      {
+        id: 'sig_skills',
+        label: 'Unique / Specialist Skills',
+        levels: ['None', 'Some', 'Niche or mandatory']
+      },
+      {
+        id: 'sig_location',
+        label: 'Location / Environment',
+        levels: ['None', 'Some dependency', 'Mandatory lab/device']
+      },
+      {
+        id: 'sig_devContext',
+        label: 'Dev Context',
+        levels: ['COTS', 'Standard platform / vendor', 'In-house bespoke']
+      },
+      {
+        id: 'sig_hosting',
+        label: 'Hosting',
+        levels: ['Single internal/SaaS', 'Private/trusted cloud', 'Multi-environment']
+      },
+      {
+        id: 'sig_opComplexity',
+        label: 'Operational Complexity',
+        levels: ['Low', 'Moderate', 'High']
+      }
+    ];
+
+    /* ── Classification engine ── */
+    function classify(scores) {
+      const count1 = scores.filter(s => s === 1).length;
+      const count2 = scores.filter(s => s === 2).length;
+      const count3 = scores.filter(s => s === 3).length;
+
+      const regressionScore  = scores[0];
+      const testTypesScore   = scores[1];
+      const opComplexScore   = scores[9];
+      const automationScore  = scores[3];
+
+      let tier = 'Medium';
+      let tiebreakerTriggered = false;
+      let tiebreakerSignals = [];
+      let reasoningLines = [];
+
+      if (count1 >= 5) {
+        tier = 'Small';
+        reasoningLines.push(`${count1} of ${scores.filter(s=>s>0).length} scored signals sit at the lowest complexity level — this application carries a lean delivery profile.`);
+      } else if (regressionScore === 3 && testTypesScore === 3 && opComplexScore === 3) {
+        tier = 'Large';
+        reasoningLines.push('The combination of large regression suite, full-spectrum testing types and high operational complexity triggers a definitive Large classification regardless of other signal counts.');
+      } else if (count3 >= 5) {
+        tier = 'Large';
+        reasoningLines.push(`${count3} of ${scores.filter(s=>s>0).length} scored signals are at the highest complexity level — this application demands significant dedicated capacity.`);
+      } else {
+        /* Weighted tie-breaker: testTypes ×2, regression ×1.5, automation ×1.5 */
+        const weighted = (testTypesScore * 2) + (regressionScore * 1.5) + (automationScore * 1.5);
+        if (weighted >= 12 && count3 >= 3) {
+          tier = 'Large';
+          tiebreakerTriggered = true;
+          if (testTypesScore === 3) tiebreakerSignals.push('Types of Testing');
+          if (regressionScore === 3) tiebreakerSignals.push('Regression Suite Size');
+          if (automationScore === 3) tiebreakerSignals.push('Automation Level');
+          reasoningLines.push('Signal counts alone do not reach a Large threshold, but the weighted scoring of key delivery dimensions tips the classification upward.');
+        } else {
+          if (count2 >= count1 && count2 >= count3) {
+            reasoningLines.push(`${count2} signals sit at moderate complexity with no dominant extreme — a balanced profile that falls squarely in the Medium band.`);
+          } else {
+            reasoningLines.push('Mixed signal profile with no clear dominant complexity tier — classified as Medium by default.');
+          }
+        }
+      }
+
+      /* Outlier detection */
+      const filledScores = scores.filter(s => s > 0);
+      const majorityTier = count1 >= count3 ? 1 : (count3 > count1 ? 3 : 2);
+      const extremeOpposite = majorityTier === 1 ? 3 : (majorityTier === 3 ? 1 : null);
+      const outlierCount = extremeOpposite ? scores.filter(s => s === extremeOpposite).length : 0;
+      const isOutlier = outlierCount >= 3;
+
+      return { tier, tiebreakerTriggered, tiebreakerSignals, reasoningLines, isOutlier, count1, count2, count3 };
+    }
+
+    /* ── Update result panel ── */
+    function updateResult() {
+      const scores = SIGNALS.map(s => parseInt(document.getElementById(s.id).value) || 0);
+      const filledCount = scores.filter(s => s > 0).length;
+      const appName = document.getElementById('appName').value.trim();
+
+      if (filledCount < 3) {
+        document.getElementById('resultEmpty').style.display = '';
+        document.getElementById('resultContent').style.display = 'none';
+        return;
+      }
+
+      const result = classify(scores);
+
+      /* App name */
+      document.getElementById('resultAppName').textContent = appName || 'Application';
+
+      /* Badge */
+      const badge = document.getElementById('classificationBadge');
+      badge.className = `result-badge ${result.tier.toLowerCase()}`;
+      document.getElementById('badgeTierName').textContent = result.tier;
+
+      /* Descriptor */
+      const descriptors = {
+        Small:  'Low complexity — lean delivery model',
+        Medium: 'Moderate complexity — standard engagement',
+        Large:  'High complexity — dedicated capacity required'
+      };
+      document.getElementById('badgeDescriptor').textContent = descriptors[result.tier];
+
+      /* Score bars */
+      const totalFilled = filledCount;
+      document.getElementById('barSmall').style.width  = `${(result.count1 / 10) * 100}%`;
+      document.getElementById('barMedium').style.width = `${(result.count2 / 10) * 100}%`;
+      document.getElementById('barLarge').style.width  = `${(result.count3 / 10) * 100}%`;
+      document.getElementById('countSmall').textContent  = result.count1;
+      document.getElementById('countMedium').textContent = result.count2;
+      document.getElementById('countLarge').textContent  = result.count3;
+
+      /* Outlier */
+      const outlierTag  = document.getElementById('outlierTag');
+      const outlierNote = document.getElementById('outlierNote');
+      if (result.isOutlier) {
+        outlierTag.classList.add('visible');
+        outlierNote.style.display = '';
+        outlierNote.textContent = 'This application has an unusual delivery profile. Recommend separate pricing.';
+      } else {
+        outlierTag.classList.remove('visible');
+        outlierNote.style.display = 'none';
+      }
+
+      /* Scorecard */
+      const list = document.getElementById('scorecardList');
+      list.innerHTML = '';
+      SIGNALS.forEach((sig, i) => {
+        const score = scores[i];
+        const item = document.createElement('div');
+        item.className = 'scorecard-item';
+        item.innerHTML = `
+          <span class="score-dot s${score}"></span>
+          <span class="scorecard-name">${sig.label}</span>
+          <span class="scorecard-level">${score > 0 ? sig.levels[score - 1] : '—'}</span>
+        `;
+        list.appendChild(item);
+      });
+
+      /* Reasoning */
+      document.getElementById('reasoningText').textContent = result.reasoningLines.join(' ');
+
+      /* Tie-breaker note */
+      const tbNote = document.getElementById('tiebreakerNote');
+      if (result.tiebreakerTriggered && result.tiebreakerSignals.length) {
+        tbNote.style.display = '';
+        tbNote.textContent = `Tie-breaker applied: ${result.tiebreakerSignals.join(', ')} carried the decisive weight toward Large.`;
+      } else {
+        tbNote.style.display = 'none';
+      }
+
+      /* Show result */
+      document.getElementById('resultEmpty').style.display = 'none';
+      const content = document.getElementById('resultContent');
+      content.style.display = '';
+      /* Re-trigger animation */
+      content.querySelectorAll(':scope > *').forEach(el => {
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      });
+    }
+
+    /* ── Wire up all inputs ── */
+    document.getElementById('appName').addEventListener('input', updateResult);
+
+    document.getElementById('criticality').addEventListener('change', function() {
+      document.getElementById('criticalityBanner').classList.toggle('visible', ['C1','C2'].includes(this.value));
+      updateResult();
+    });
+
+    document.getElementById('customerFacing').addEventListener('change', updateResult);
+    document.getElementById('regulatorySensitivity').addEventListener('change', updateResult);
+
+    SIGNALS.forEach(sig => {
+      const el = document.getElementById(sig.id);
+      el.addEventListener('change', function() {
+        const score = parseInt(this.value) || 0;
+        if (score > 0) {
+          this.setAttribute('data-score', score);
+        } else {
+          this.removeAttribute('data-score');
+        }
+        updateResult();
+      });
+    });
+
+    /* ── Reset ── */
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById('appName').value = '';
+      document.getElementById('criticality').value = '';
+      document.getElementById('criticalityBanner').classList.remove('visible');
+      document.getElementById('customerFacing').checked = false;
+      document.getElementById('regulatorySensitivity').checked = false;
+      SIGNALS.forEach(sig => {
+        const el = document.getElementById(sig.id);
+        el.value = '0';
+        el.removeAttribute('data-score');
+      });
+      updateResult();
+    });
+
+    /* ── Initial render ── */
+    updateResult();
   </script>
 </body>
 </html>
