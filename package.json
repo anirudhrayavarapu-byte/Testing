@@ -1,0 +1,12 @@
+{
+  "name": "appscope",
+  "version": "1.0.0",
+  "description": "ANZ AppScope — Application Sizing Tool",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
