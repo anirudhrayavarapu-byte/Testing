@@ -3,9 +3,9 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(path.join(__dirname, 'public')));
 app.get('/', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'appscope.html'));
+  res.sendFile(path.join(__dirname, 'public', 'appscope.html'));
 });
 
 app.listen(PORT, () => {
