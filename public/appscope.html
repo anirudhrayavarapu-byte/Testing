@@ -1068,12 +1068,12 @@
       let tiebreakerSignals = [];
       let reasoningLines = [];
 
-      if (count1 >= 5) {
-        tier = 'Small';
-        reasoningLines.push(`${count1} of ${scores.filter(s=>s>0).length} scored signals sit at the lowest complexity level — this application carries a lean delivery profile.`);
-      } else if (regressionScore === 3 && testTypesScore === 3 && opComplexScore === 3) {
+      if (regressionScore === 3 && testTypesScore === 3 && opComplexScore === 3) {
         tier = 'Large';
         reasoningLines.push('The combination of large regression suite, full-spectrum testing types and high operational complexity triggers a definitive Large classification regardless of other signal counts.');
+      } else if (count1 >= 5) {
+        tier = 'Small';
+        reasoningLines.push(`${count1} of ${scores.filter(s=>s>0).length} scored signals sit at the lowest complexity level — this application carries a lean delivery profile.`);
       } else if (count3 >= 5) {
         tier = 'Large';
         reasoningLines.push(`${count3} of ${scores.filter(s=>s>0).length} scored signals are at the highest complexity level — this application demands significant dedicated capacity.`);
