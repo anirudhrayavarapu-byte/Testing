@@ -767,6 +767,7 @@
             <option value="1">Small — fewer than 50 cases</option>
             <option value="2">Medium — 51 to 300 cases</option>
             <option value="3">Large — more than 300 cases or multiple suites</option>
+            <option value="3">Very Large — 5,000+ cases</option>
           </select>
         </div>
 
@@ -915,6 +916,18 @@
         </div>
       </div>
 
+      <!-- Remarks -->
+      <div class="step-section">
+        <div class="step-header">
+          <div class="step-badge" style="background:var(--color-text-muted);">✎</div>
+          <div>
+            <div class="step-title">Remarks</div>
+            <div class="step-desc">Optional notes, context or caveats for this assessment</div>
+          </div>
+        </div>
+        <textarea id="remarks" class="field-input" rows="3" placeholder="Add any additional context, assumptions or observations…" style="resize:vertical;line-height:1.5;"></textarea>
+      </div>
+
     </section>
 
     <!-- ── RESULT PANEL ── -->
@@ -967,6 +980,10 @@
           <div id="reasoningText" class="reasoning-text"></div>
           <div id="tiebreakerNote" class="tiebreaker-note"></div>
           <div id="outlierNote" class="outlier-note"></div>
+          <div id="remarksDisplay" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid var(--color-divider);">
+            <div style="font-size:11px; font-weight:600; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:5px;">Remarks</div>
+            <div id="remarksText" style="font-size:13px; color:var(--color-text); line-height:1.6; white-space:pre-wrap;"></div>
+          </div>
         </div>
 
       </div>
@@ -1175,6 +1192,16 @@
         tbNote.style.display = 'none';
       }
 
+      /* Remarks */
+      const remarksVal = document.getElementById('remarks').value.trim();
+      const remarksDisplay = document.getElementById('remarksDisplay');
+      if (remarksVal) {
+        remarksDisplay.style.display = '';
+        document.getElementById('remarksText').textContent = remarksVal;
+      } else {
+        remarksDisplay.style.display = 'none';
+      }
+
       /* Show result */
       document.getElementById('resultEmpty').style.display = 'none';
       const content = document.getElementById('resultContent');
@@ -1197,6 +1224,7 @@
 
     document.getElementById('customerFacing').addEventListener('change', updateResult);
     document.getElementById('regulatorySensitivity').addEventListener('change', updateResult);
+    document.getElementById('remarks').addEventListener('input', updateResult);
 
     SIGNALS.forEach(sig => {
       const el = document.getElementById(sig.id);
@@ -1223,6 +1251,7 @@
         el.value = '0';
         el.removeAttribute('data-score');
       });
+      document.getElementById('remarks').value = '';
       updateResult();
     });
 
